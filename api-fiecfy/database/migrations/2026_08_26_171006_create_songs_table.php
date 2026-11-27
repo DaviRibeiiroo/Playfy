@@ -19,6 +19,7 @@ return new class extends Migration
             $table->foreignId('album_id')->constrained('albuns')->cascadeOnDelete();
             $table->integer('track_number')->default(1);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

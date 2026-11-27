@@ -10,12 +10,11 @@ use PHPUnit\Event\NoPreviousThrowableException;
 
 class MusicaController extends Controller
 {
-    public function index() {
-        $song = Song::all();
+    public function index(){
+        $song = Song::paginate()->get();
         return response()->json($song, 200);
     }
     
-
     public function store(Request $request){
         // recebendo os dados do body da requisição
         $tituloRecebido = $request->input("titulo");
@@ -26,8 +25,14 @@ class MusicaController extends Controller
             'mensagem' => "A música '${tituloRecebido}' de '${artistaRecebido}' foi salva!",
             'dados_recebidos' => $request->all(),
         ], 201);
-
     }
+
+    public function destroy($id){
+        $deletar = Song::findOrFail($id)->delete();
+        return response()->json(['ID' => $id . " Removido"], 200);
+    }
+
+    
 }
 
 // public function index(){

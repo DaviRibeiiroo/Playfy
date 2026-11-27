@@ -16,6 +16,7 @@ return new class extends Migration
             $table->integer("release_year");
             $table->string("cover_image");
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

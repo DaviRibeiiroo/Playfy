@@ -14,6 +14,10 @@ return new class extends Migration
         Schema::create('playlists', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->foreignId("user_id")->constrained()->cascadeOnDelete();
+            $table->string("name");
+            $table->boolean("public")->default(false);
+            $table->string("picture_url")->nullable();
             $table->softDeletes();
         });
     }

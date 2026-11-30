@@ -23,7 +23,9 @@ class AlbunsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "title"=>"required|string",
+            "cover_image"=>"required|string",
+            "release_year"=>"required|int",
         ];
     }
 }

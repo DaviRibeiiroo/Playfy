@@ -23,7 +23,9 @@ class ArtistasRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "name"=>"required|string",
+            "genre"=>"required|string",
+            "profile_pic_url"=>"required|string",
         ];
     }
 }

@@ -24,7 +24,6 @@ class PlaylistRequest extends FormRequest
     {
         return [
             "name"=>"required|string|",
-            
         ];
     }
 }

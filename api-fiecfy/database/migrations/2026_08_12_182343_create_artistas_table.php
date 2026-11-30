@@ -13,17 +13,9 @@ return new class extends Migration
     {
         Schema::create('artistas', function (Blueprint $table) {
             $table->id();
-
-            // coluna obrigatoria
             $table->string('name');
-
-            // coluna opcional
             $table->string('genre')->nullable();
-
-            // foto de perfil
             $table->string('profile_pic_url')->default('default.jpg');
-
-            // cria created_at e updated_at
             $table->timestamps();
         });
     }

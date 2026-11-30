@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Albuns extends Model
 {
     use HasFactory, SoftDeletes;
+    protected $fillable = ["artistas_id", "title", "release_year", "cover_image"];
     public function songs(){
         return $this->hasMany(Song::class);
     }

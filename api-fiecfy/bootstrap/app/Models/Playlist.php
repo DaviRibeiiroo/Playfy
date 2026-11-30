@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Playlist extends Model
 {
     use HasFactory, SoftDeletes;
+    protected $fillable = ["user_id", "name", "public", "picture_url"];
     public function songs()
     {
         return $this->belongsToMany(Song::class);

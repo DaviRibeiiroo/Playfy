@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class MusicaController extends Controller
 {
     public function index(){
-        $song = Song::paginate()->get();
+        $song = Song::paginate(15)->get();
         return response()->json($song, 200);
     }
     

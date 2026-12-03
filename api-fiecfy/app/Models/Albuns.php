@@ -12,12 +12,12 @@ class Albuns extends Model
     use HasFactory, SoftDeletes;
     protected $fillable = ["artistas_id", "title", "release_year", "cover_image"];
     public function songs(){
-        return $this->hasMany(Song::class);
+        return $this->hasMany(Song::class, 'album_id');
     }
     
-    public function artist() {
+    public function artista() {
     // Este álbum PERTENCE A um Artista
-    return $this->belongsTo(Artistas::class);
+    return $this->belongsTo(Artistas::class, 'artistas_id');
 }
 }
 

@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\http\Controllers\MusicaController;
+use App\Http\Controllers\MusicaController;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PlaylistController;
 use App\Http\Controllers\AlbumController;

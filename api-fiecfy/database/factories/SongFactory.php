@@ -13,7 +13,7 @@ class SongFactory extends Factory
             'title' => fake()-> words(4, true),
             'duration_seconds' => fake()->numberBetween(120, 300),
             'is_explicit' => fake()->boolean(),
-            'album_id' => \app\Models\Albuns::factory()
+            'album_id' => \App\Models\Albuns::factory()
         ];
     }
 }

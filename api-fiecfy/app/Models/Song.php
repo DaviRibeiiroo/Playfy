@@ -9,9 +9,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Song extends Model
 {
     use HasFactory, SoftDeletes;
-    protected $fillable = ["artistas_id", "title", "release_year", "cover_image", "album_id", "duration_seconds"];
+    protected $fillable = ["song_id", "playlist_id"];
     public function album(){
-        $this->belongsTo(Albuns::class);
+        $this->belongsTo(Albuns::class, 'album_id');
     }
 
     public function playlists(){

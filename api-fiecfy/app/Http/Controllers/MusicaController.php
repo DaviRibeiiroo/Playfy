@@ -3,10 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Song;
-use FaixaMusical;
-use Illuminate\Auth\RequestGuard;
 use Illuminate\Http\Request;
-use PHPUnit\Event\NoPreviousThrowableException;
 
 class MusicaController extends Controller
 {

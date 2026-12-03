@@ -12,6 +12,6 @@ class Artistas extends Model
     protected $fillable = ["name", "genre", "profile_pic_url"];
     public function albums() {
     // Este artista TEM MUITOS Álbuns
-    return $this->hasMany(Albuns::class);
+    return $this->hasMany(Albuns::class, 'artistas_id');
     }
 }

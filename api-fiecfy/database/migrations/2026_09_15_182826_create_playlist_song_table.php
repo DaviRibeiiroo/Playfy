@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('playlist_song', function (Blueprint $table) {
             $table->id();
             $table->foreignId('playlist_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('song_id4')->constrained()->cascadeOnDelete();
+            $table->foreignId('song_id')->constrained()->cascadeOnDelete();
         });
     }
 

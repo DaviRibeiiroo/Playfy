@@ -8,32 +8,36 @@ use Illuminate\Http\Response;
 
 class PlaylistController extends Controller
 {
-    public function index(){
-        $playlistt = Playlist::with("user")->paginate(15)->get();
+    public function index(Request $request)
+    {
+        $playlistt = Playlist::with("user")->when($request->search, fn($q, $s) => $q->where('name', 'like', "%{$s}%"))->paginate(15)->get();
         return response()->json($playlistt, 200);
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         $playlistPost = Playlist::create();
         $nome = $request->input('nome_playlist');
         $dados = $request->all();
         return response()->json(['recebido' => $dados], 201);
     }
 
-    public function destroy($id){
+    public function destroy($id)
+    {
         $playlist = Playlist::findOrFail($id)->delete();
         return response()->json(['ID' => $id . " Removido"], 200);
     }
 
-    public function update(Request $request, $id){
+    public function update(Request $request, $id)
+    {
         $playlist = Playlist::update($request->validated());
         return response()->json($playlist);
     }
 
-    public function addSong(Request $request, $id){
+    public function addSong(Request $request, $id)
+    {
         $playlist = Playlist::findOrFail($id);
         $playlist->songs()->syncWithoutDetaching($request->song_id);
         return response()->json($playlist->load('songs'));
     }
-    
 }

@@ -22,5 +22,11 @@ class MusicaController extends Controller
         return response()->json([$deletar], 200);
     }
 
-    
+    public function update(Request $request, int $id)
+    {
+        $song = Song::findORFail($id);
+
+        $song->update($request->validated());
+        return response()->json($song, 200);
+    }
 }

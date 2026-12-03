@@ -16,7 +16,7 @@ class AlbunsController extends Controller
 
     public function index()
     {
-        $albuns = Albuns::paginate(15)->get();
+        $albuns = Albuns::with("artista")->paginate(15)->get();
         return response()->json($albuns, 200);
     }
 

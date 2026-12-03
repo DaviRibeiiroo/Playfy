@@ -16,7 +16,7 @@ class ArtistasController extends Controller
  
     public function index()
     {
-        $artista = Artistas::paginate(15)->get();
+        $artista = Artistas::with("albums")->paginate(15)->get();
         return response()->json($artista, 200);
     }
 

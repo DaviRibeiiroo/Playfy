@@ -9,7 +9,7 @@ use Illuminate\Http\Response;
 class PlaylistController extends Controller
 {
     public function index(){
-        $playlistt = Playlist::paginate(15)->get();
+        $playlistt = Playlist::with("user")->paginate(15)->get();
         return response()->json($playlistt, 200);
     }
 

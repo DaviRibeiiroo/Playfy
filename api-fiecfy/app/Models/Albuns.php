@@ -16,7 +16,6 @@ class Albuns extends Model
     }
     
     public function artista() {
-    // Este álbum PERTENCE A um Artista
     return $this->belongsTo(Artistas::class, 'artistas_id');
 }
 }

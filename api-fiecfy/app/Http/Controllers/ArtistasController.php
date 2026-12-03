@@ -29,7 +29,6 @@ class ArtistasController extends Controller
     public function update(Request $request, int $id)
     {
         $artista = Artistas::findORFail($id);
-
         $artista->update($request->validated());
         return response()->json($artista, 200);
     }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Playlist;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class PlaylistController extends Controller
 {
@@ -24,13 +25,15 @@ class PlaylistController extends Controller
         return response()->json(['ID' => $id . " Removido"], 200);
     }
 
-    public function update(){
-
+    public function update(Request $request, $id){
+        $playlist = Playlist::update($request->validated());
+        return response()->json($playlist);
     }
 
     public function addSong(Request $request, $id){
         $playlist = Playlist::findOrFail($id);
-        $playlist->songs()->attach($request->song_id);
+        $playlist->songs()->syncWithoutDetaching($request->song_id);
+        return response()->json($playlist->load('songs'));
     }
     
 }

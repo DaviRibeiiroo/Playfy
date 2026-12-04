@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ArtistasRequest;
 use App\Models\Artistas;
 use Illuminate\Http\Request;
 
 class ArtistasController extends Controller
 {
 
-    public function store(Request $request)
+    public function store(ArtistasRequest $request)
     {
         $novoArtista = Artistas::create($request->validated());
         return response()->json($novoArtista, 201);

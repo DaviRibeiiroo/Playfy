@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SongRequest;
 use App\Models\Song;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,7 @@ class MusicaController extends Controller
         return response()->json($song, 200);
     }
     
-    public function store(Request $request){
+    public function store(SongRequest $request){
         $dbconnect = Song::create($request->all());
         return response()->json($dbconnect, 201);
     }

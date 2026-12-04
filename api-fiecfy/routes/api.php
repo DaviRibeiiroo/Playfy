@@ -22,3 +22,7 @@ Route::apiResource('playlists', PlaylistController::class);
 Route::post('playlists/{playlist}/songs', [PlaylistController::class, 'addSong']);
 
 Route::post('/login', [UserController ::class, 'Logar']);
+
+Route::middleware("auth:sanctum")->prefix("Artistas")->group(function () {
+    Route::post('');
+});

@@ -7,12 +7,18 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Requests\UserRequest;
 use App\Http\Resources\UserResource;
+use App\Mail\WelcomeUserMail;
+use Illuminate\Support\Facades\Mail;
 
 class UserController extends Controller
 {
     public function register(UserRequest $request)
     {
+        
+
+
         $user = User::create($request->validated());
+        Mail::to($user)->send(new WelcomeMail($user));
         $token = $user->createToken('api-token')->plainTextToken;
         return response()->json(['user' => new UserResource($user), 'token' => $token], 201);
     }

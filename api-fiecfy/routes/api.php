@@ -8,6 +8,7 @@ use App\Http\Controllers\PlaylistController;
 use Illuminate\Support\Facades\Route;
 
 // Públicas
+
 Route::post('/register', [UserController::class, 'register']);
 Route::post('/login', [UserController::class, 'login']);
 
@@ -19,6 +20,7 @@ Route::apiResource('musicas', MusicaController::class)
     ->only(['index', 'show'])->parameters(['musicas' => 'musica']);
 
 // Protegidas
+ 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [UserController::class, 'logout']);
 

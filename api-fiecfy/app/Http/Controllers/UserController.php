@@ -18,7 +18,7 @@ class UserController extends Controller
 
 
         $user = User::create($request->validated());
-        Mail::to($user)->send(new WelcomeMail($user));
+        Mail::to($user)->send(new WelcomeUserMail($user));
         $token = $user->createToken('api-token')->plainTextToken;
         return response()->json(['user' => new UserResource($user), 'token' => $token], 201);
     }

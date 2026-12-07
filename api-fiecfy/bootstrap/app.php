@@ -1,8 +1,12 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Mockery\Matcher\Not;
+use Symfony\Component\CssSelector\Exception\InternalErrorException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -15,5 +19,19 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->dontReportDuplicates();
+        $exceptions->render(function (NotFoundHttpException $e, Request $request){
+            if($request->is("api/*")){
+                return response()->json([
+                    "message" => "Recurso não encontrado."
+                ], 404);
+            }
+        });
+        $exceptions->render(function (InternalErrorException $ie, Request $request){
+            if($request->is("api/*")){
+                return response()->json([
+                    "message" => "Erro interno no servidor."
+                ], 500);
+            }
+        });
     })->create();

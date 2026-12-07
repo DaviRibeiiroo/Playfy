@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Playlist;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use App\Http\Requests\PlaylistRequest;
 
 class PlaylistController extends Controller
 {
@@ -14,8 +15,7 @@ class PlaylistController extends Controller
         return response()->json($playlistt, 200);
     }
 
-    public function store(Request $request)
-    {
+    public function store(PlaylistRequest $request){
         $playlistPost = Playlist::create();
         $nome = $request->input('nome_playlist');
         $dados = $request->all();

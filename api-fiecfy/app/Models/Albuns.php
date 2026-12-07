@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Song;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Albuns extends Model
 {
@@ -17,6 +18,12 @@ class Albuns extends Model
     
     public function artista() {
     return $this->belongsTo(Artistas::class, 'artistas_id');
-}
+    }
+
+    public function title(): Attribute{
+    return Attribute::make(
+        set: fn (string $value) => mb_strtoupper($value),
+    );
+    }
 }
 

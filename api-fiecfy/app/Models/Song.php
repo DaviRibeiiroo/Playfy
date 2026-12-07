@@ -13,9 +13,9 @@ use Illuminate\Support\Str;
 class Song extends Model
 {
     use HasFactory, SoftDeletes;
-    protected $fillable = ["song_id", "playlist_id", "duration_seconds"];
+    protected $fillable = ["song_id", "playlist_id", "duration_seconds", "audio_url", "is_explicit", "track_number", "album_id"];
     public function album(){
-        $this->belongsTo(Albuns::class, 'album_id');
+        return $this->belongsTo(Albuns::class, 'album_id');
     }
 
     public function playlists(){

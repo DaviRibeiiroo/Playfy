@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Requests\UserRequest;
+use App\Http\Resources\UserResource;
 
 class UserController extends Controller
 {
@@ -13,7 +14,7 @@ class UserController extends Controller
     {
         $user = User::create($request->validated());
         $token = $user->createToken('api-token')->plainTextToken;
-        return response()->json(['user' => $user, 'token' => $token], 201);
+        return response()->json(['user' => new UserResource($user), 'token' => $token], 201);
     }
 
     public function login(Request $request){
@@ -30,7 +31,7 @@ class UserController extends Controller
 
     $token = $user->createToken('api-token')->plainTextToken;
 
-    return response()->json(['user' => $user, 'token' => $token]);
+    return response()->json(['user' => new UserResource($user), 'token' => $token]);
     }
 
     public function logout(Request $request){  

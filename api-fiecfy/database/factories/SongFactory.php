@@ -13,7 +13,8 @@ class SongFactory extends Factory
             'title' => fake()-> words(4, true),
             'duration_seconds' => fake()->numberBetween(120, 300),
             'is_explicit' => fake()->boolean(),
-            'album_id' => \App\Models\Albuns::factory()
+            'album_id' => \App\Models\Albuns::factory(),
+            'audio_url' => 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-' . fake()->numberBetween(1, 16) . '.mp3',
         ];
     }
 }

@@ -16,10 +16,10 @@ Route::apiResource('artistas', ArtistasController::class)
 Route::apiResource('albuns', AlbunsController::class)
     ->only(['index'])->parameters(['albuns' => 'album']);
 Route::apiResource('musicas', MusicaController::class)
-    ->only(['index'])->parameters(['musicas' => 'musica']);
+    ->only(['index', 'show'])->parameters(['musicas' => 'musica']);
 
 // Protegidas
-Route::middleware('auth:sanctum')->prefix("artistas")->group(function () {
+Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [UserController::class, 'logout']);
 
     Route::apiResource('artistas', ArtistasController::class)

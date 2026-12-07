@@ -16,10 +16,8 @@ class PlaylistController extends Controller
     }
 
     public function store(PlaylistRequest $request){
-        $playlistPost = Playlist::create();
-        $nome = $request->input('nome_playlist');
-        $dados = $request->all();
-        return response()->json(['recebido' => $dados], 201);
+    $playlist = $request->user()->playlists()->create($request->validated());
+    return response()->json($playlist, 201);
     }
 
     public function destroy($id)
@@ -36,7 +34,7 @@ class PlaylistController extends Controller
 
     public function addSong(Request $request, $id)
     {
-        $playlist = Playlist::findOrFail($id);
+        $playlist = Playlist::findOrFail($id, 403);
         $playlist->songs()->syncWithoutDetaching($request->song_id);
         return response()->json($playlist->load('songs'));
     }

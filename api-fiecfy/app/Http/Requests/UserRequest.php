@@ -24,7 +24,7 @@ class UserRequest extends FormRequest
     {
         return [
             "name"=>"required|string",
-            "email"=>"required|unique|string|email",
+            "email"=>"required|unique:users,email|string|email",
             "password"=>"required|string|min:8"
         ];
     }

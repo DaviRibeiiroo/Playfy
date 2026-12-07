@@ -1,28 +1,34 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MusicaController;
-use App\Http\Controllers\PlaylistController;
 use App\Http\Controllers\AlbunsController;
 use App\Http\Controllers\ArtistasController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\MusicaController;
+use App\Http\Controllers\PlaylistController;
+use Illuminate\Support\Facades\Route;
 
+// Públicas
+Route::post('/register', [UserController::class, 'register']);
+Route::post('/login', [UserController::class, 'login']);
 
 Route::apiResource('artistas', ArtistasController::class)
-    ->parameters(['artistas' => 'artista']);
-
+    ->only(['index'])->parameters(['artistas' => 'artista']);
 Route::apiResource('albuns', AlbunsController::class)
-    ->parameters(['albuns' => 'album']);
-
+    ->only(['index'])->parameters(['albuns' => 'album']);
 Route::apiResource('musicas', MusicaController::class)
-    ->parameters(['musicas' => 'musica']);
+    ->only(['index'])->parameters(['musicas' => 'musica']);
 
-Route::apiResource('playlists', PlaylistController::class);
+// Protegidas
+Route::middleware('auth:sanctum')->prefix("artistas")->group(function () {
+    Route::post('/logout', [UserController::class, 'logout']);
 
-Route::post('playlists/{playlist}/songs', [PlaylistController::class, 'addSong']);
+    Route::apiResource('artistas', ArtistasController::class)
+        ->except(['index'])->parameters(['artistas' => 'artista']);
+    Route::apiResource('albuns', AlbunsController::class)
+        ->except(['index'])->parameters(['albuns' => 'album']);
+    Route::apiResource('musicas', MusicaController::class)
+        ->except(['index'])->parameters(['musicas' => 'musica']);
 
-Route::post('/login', [UserController ::class, 'Logar']);
-
-Route::middleware("auth:sanctum")->prefix("Artistas")->group(function () {
-    Route::post('');
+    Route::apiResource('playlists', PlaylistController::class);
+    Route::post('playlists/{playlist}/songs', [PlaylistController::class, 'addSong']);
 });

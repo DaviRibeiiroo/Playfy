@@ -4,32 +4,38 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\UserRequest;
 
 class UserController extends Controller
 {
+    public function register(UserRequest $request)
+    {
+        $user = User::create($request->validated());
+        $token = $user->createToken('api-token')->plainTextToken;
+        return response()->json(['user' => $user, 'token' => $token], 201);
+    }
+
     public function login(Request $request){
-        $dados = $request->validated([
-            "email"=>"required|email",
-            "senha"=>"required|min:8"
-        ]);
-        if (!Auth::attempt($dados)){
-            return response()->json(['error'=> "email ou senha Errados!"], 400);
-        }
-        $user = User::whereEmail($request['email'])->firstOrFail();
+    $dados = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required|string',
+    ]);
 
-        if(!$user){
-            return response()->json([
-                "error" => "Falha no Login, tente novamente"
-            ], 500);
-        }
+    $user = User::where('email', $dados['email'])->first();
 
-        $token = $user->createToken('auth-token')->plainTextToken;
+    if (! $user || ! Hash::check($dados['password'], $user->password)) {
+        return response()->json(['message' => 'Email ou senha errados'], 401);
+    }
 
-        return response()->json([
-            'tkn' => $token,
-            'data' => $user
-        ]);
+    $token = $user->createToken('api-token')->plainTextToken;
+
+    return response()->json(['user' => $user, 'token' => $token]);
+    }
+
+    public function logout(Request $request){  
+    $request->user()->currentAccessToken()->delete();
+    return response()->json(['message' => 'Logout realizado']);
     }
 
 }

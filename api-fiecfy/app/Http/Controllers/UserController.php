@@ -14,11 +14,12 @@ class UserController extends Controller
 {
     public function register(UserRequest $request)
     {
-        
-
-
         $user = User::create($request->validated());
-        Mail::to($user)->send(new WelcomeUserMail($user));
+        try {
+            Mail::to($user)->send(new WelcomeUserMail($user));
+        } catch (\Throwable $e) {
+            report($e);
+        }
         $token = $user->createToken('api-token')->plainTextToken;
         return response()->json(['user' => new UserResource($user), 'token' => $token], 201);
     }

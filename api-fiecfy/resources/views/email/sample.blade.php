@@ -1,6 +1,3 @@
-**Arquivo: `resources/views/email/sample.blade.php`**
-
-```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -168,4 +165,3 @@
 
 </body>
 </html>
-```

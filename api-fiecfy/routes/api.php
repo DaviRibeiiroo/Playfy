@@ -6,7 +6,6 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\MusicaController;
 use App\Http\Controllers\PlaylistController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\EmailController;
 
 // Públicas
 
@@ -19,8 +18,6 @@ Route::apiResource('albuns', AlbunsController::class)
     ->only(['index'])->parameters(['albuns' => 'album']);
 Route::apiResource('musicas', MusicaController::class)
     ->only(['index', 'show'])->parameters(['musicas' => 'musica']);
-
-Route::get("send-mail", [EmailController::class, 'index']);
 
 // Protegidas
  

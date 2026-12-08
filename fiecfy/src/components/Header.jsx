@@ -1,46 +1,105 @@
-import React from 'react'
-import ProfileBadge from './ProfileBadge'
-import { generos } from '../mockData'
-import { useNavigate } from 'react-router-dom'
-import { toast } from 'react-toastify'
-import api from '../services/api'
+import { useEffect, useState } from 'react';
+import ProfileBadge from './ProfileBadge';
+import Logo from './Logo';
+import { IoIosSearch, IoMdClose } from 'react-icons/io';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import api from '../services/api';
+import { usePlayer } from '../context/PlayerContext';
 
 const Header = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const { setAuthUser } = usePlayer();
+  const [query, setQuery] = useState(searchParams.get('q') || '');
 
-  async function handleLogout() {
-  try {
-      await api.post('/logout')
-    } catch (error) {
-      console.error(error)
-    } finally {
-      localStorage.removeItem('token')
-      localStorage.removeItem('user')
-      toast.info('Você saiu da conta.')
-      navigate('/login')
+  useEffect(() => {
+    if (location.pathname === '/buscar') {
+      setQuery(searchParams.get('q') || '');
+    }
+  }, [location.pathname, searchParams]);
+
+  function handleSearchChange(e) {
+    const value = e.target.value;
+    setQuery(value);
+    if (value.trim()) {
+      navigate(`/buscar?q=${encodeURIComponent(value)}`, {
+        replace: location.pathname === '/buscar',
+      });
+    } else if (location.pathname === '/buscar') {
+      navigate('/buscar', { replace: true });
     }
   }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (query.trim()) {
+      navigate(`/buscar?q=${encodeURIComponent(query.trim())}`);
+    } else {
+      navigate('/buscar');
+    }
+  }
+
+  function clearSearch() {
+    setQuery('');
+    if (location.pathname === '/buscar') {
+      navigate('/buscar', { replace: true });
+    }
+  }
+
+  async function handleLogout() {
+    try {
+      await api.post('/logout');
+    } catch {
+      // Continua logout local mesmo se a API estiver indisponível
+    } finally {
+      setAuthUser(null, null);
+      toast.info('Você saiu da conta.');
+      navigate('/login');
+    }
+  }
+
   return (
-    <header className='sticky top-0 z-10 bg-zinc-900/90 p- flex items-center justify-between'>
-      <div className='flex gap-2 mt-2'>
-        {generos.map(Genero => <span key={Genero} className='p-4 w-20 h-10  flex justify-center items-center border-2 border-solid border-white border-width rounded-3xl cursor-pointer'>{Genero}</span>)}
-      </div>
+    <header className="h-16 shrink-0 flex items-center justify-between gap-4 px-3">
+      <Logo />
 
-
-      <div className="flex gap-2">
-        {/* Botões de Navegação */}
-        <button className='w-8 rounded-full bg-black/70 flex items-center justify-center text-zinc-400 cursor-not-allowed'>{'<'}</button>
-        <button className='w-8 rounded-full bg-black/70 flex items-center justify-center text-zinc-400 cursor-not-allowed'>{'>'}</button>
-      </div>
-
-      <input type="text" className='bg-zinc-800 text-white rounded-full px-4 py-2'></input>
+      <form
+        onSubmit={handleSubmit}
+        className="flex-1 max-w-lg min-w-0 h-11 flex items-center gap-2 bg-raised rounded-full px-4 focus-within:ring-2 ring-accent"
+      >
+        <button
+          type="submit"
+          aria-label="Pesquisar"
+          className="text-muted hover:text-ink cursor-pointer shrink-0"
+        >
+          <IoIosSearch size={20} />
+        </button>
+        <input
+          type="text"
+          value={query}
+          onChange={handleSearchChange}
+          aria-label="Buscar"
+          placeholder="O que vai tocar agora?"
+          className="flex-1 min-w-0 bg-transparent outline-none text-ink placeholder:text-muted"
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={clearSearch}
+            aria-label="Limpar busca"
+            className="text-muted hover:text-ink cursor-pointer shrink-0"
+          >
+            <IoMdClose size={18} />
+          </button>
+        )}
+      </form>
 
       <div className="flex gap-4 items-center">
-        <ProfileBadge />
-        <button onClick={handleLogout} className="text-zinc-400 font-bold hover:text-white">Sair</button>
+        <ProfileBadge onLogout={handleLogout} />
       </div>
     </header>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;

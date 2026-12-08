@@ -4,16 +4,41 @@ import { toast } from 'react-toastify';
 import { usePlayer } from '../context/PlayerContext';
 
 function Player() {
-  const { currentSong, isPlaying, setIsPlaying } = usePlayer();
-  const audioRef = useRef(null);
-  const [progress, setProgress] = useState(0);
+  const {
+    currentSong,
+    playTrigger,
+    isPlaying,
+    setIsPlaying,
+    nextSong,
+    prevSong,
+    shuffle,
+    toggleShuffle,
+    repeat,
+    cycleRepeat,
+    volume,
+    setVolume,
+    muted,
+    toggleMute,
+    isLiked,
+    toggleLike,
+  } = usePlayer();
 
-  // Toda vez que a música atual muda, manda tocar
+  const audioRef = useRef(null);
+  const lastTriggerRef = useRef(0);
+  const [progress, setProgress] = useState(0);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+
   useEffect(() => {
-    if (currentSong && audioRef.current) {
-      audioRef.current.play().catch(() => setIsPlaying(false));
-    }
-  }, [currentSong, setIsPlaying]);
+    if (!currentSong || !audioRef.current) return;
+    if (lastTriggerRef.current === playTrigger) return;
+    lastTriggerRef.current = playTrigger;
+
+    setProgress(0);
+    setTime(0);
+    audioRef.current.currentTime = 0;
+    audioRef.current.play().catch(() => setIsPlaying(false));
+  }, [currentSong, playTrigger, setIsPlaying]);
 
   function togglePlay() {
     const audio = audioRef.current;

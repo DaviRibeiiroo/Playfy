@@ -1,1 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --color-bg: #09090C;
+  --color-surface: #111116;
+  --color-raised: #1A1A21;
+  --color-hover: #24242E;
+  --color-ink: #F4F3F8;
+  --color-muted: #A5A3B3;
+  --color-accent: #A48BFF;
+  --color-hero: #1E1933;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #24242E transparent;
+}

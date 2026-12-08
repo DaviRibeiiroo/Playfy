@@ -1,13 +1,13 @@
 <?php
 
-use Illuminate\Http\Request;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use Mockery\Matcher\Not;
-use Symfony\Component\CssSelector\Exception\InternalErrorException;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -20,19 +20,20 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->dontReportDuplicates();
-        $exceptions->render(function (NotFoundHttpException $e, Request $request){
-            if($request->is("api/*")){
-                return response()->json([
-                    "message" => "Recurso não encontrado."
-                ], 404);
+        $exceptions->shouldRenderJsonWhen(fn (Request $request, Throwable $e) => $request->is('api/*'));
+        $exceptions->render(function (NotFoundHttpException $e, Request $request) {
+            if ($request->is('api/*')) {
+                return response()->json(['message' => 'Recurso não encontrado.'], 404);
             }
         });
-        $exceptions->render(function (InternalErrorException $ie, Request $request){
-            if($request->is("api/*")){
-                return response()->json([
-                    "message" => "Erro interno no servidor."
-                ], 500);
+
+        $exceptions->render(function (Throwable $e, Request $request) {
+            if (! $request->is('api/*') || config('app.debug')) {
+                return null;
             }
+            if ($e instanceof ValidationException || $e instanceof AuthenticationException || $e instanceof HttpExceptionInterface) {
+                return null;
+            }
+            return response()->json(['message' => 'Erro interno no servidor.'], 500);
         });
     })->create();

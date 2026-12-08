@@ -9,35 +9,27 @@ use Illuminate\Http\Request;
 class ArtistasController extends Controller
 {
 
-    public function store(ArtistasRequest $request)
-    {
-        $novoArtista = Artistas::create($request->validated());
-        return response()->json($novoArtista, 201);
+    public function store(ArtistasRequest $request){
+        return response()->json(Artistas::create($request->validated()), 201);
     }
  
-    public function index()
-    {
-        $artista = Artistas::with("albums")->paginate(15)->get();
-        return response()->json($artista, 200);
+    public function index(Request $request){
+        $artistas = Artistas::with('albums')->when($request->search, fn ($q, $s) => $q->where('name', 'like', "%{$s}%"))->paginate(15);
+        return response()->json($artistas);
     }
 
-    public function show($id)
-    {
-        $artista = Artistas::with('albums')->findOrFail($id);
-        return response()->json($artista, 201);
+    public function show(Artistas $artista){
+        return response()->json($artista->load('albums'));
     }
 
-    public function update(Request $request, int $id)
+    public function update(ArtistasRequest $request, Artistas $artista)
     {
-        $artista = Artistas::findORFail($id);
         $artista->update($request->validated());
-        return response()->json($artista, 200);
+        return response()->json($artista);
     }
 
-    public function destroy(int $id)
-    {
-        $artista = Artistas::findOrFail($id);
+    public function destroy(Artistas $artista){
         $artista->delete();
-        return response()->json(["mensagem" => "apagado com sucesso"], 200);
+        return response()->json(['message' => 'Artista removido']);
     }
 }

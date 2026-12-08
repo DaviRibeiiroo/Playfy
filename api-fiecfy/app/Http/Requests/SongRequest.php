@@ -23,9 +23,11 @@ class SongRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "title"=>"required|string",
-            "duration_seconds"=>"required|int",
-            "album_id"=>"required|int"
+            "title" => "required|string",
+            "duration_seconds" => "required|integer|min:1",
+            "album_id" => "required|integer|exists:albuns,id",
+            "audio_url" => "nullable|url",
+            "is_explicit" => "sometimes|boolean",
         ];
     }
 }

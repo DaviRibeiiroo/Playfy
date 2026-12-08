@@ -21,19 +21,17 @@ class MusicaController extends Controller
     }
 
     public function store(SongRequest $request){
-        $dbconnect = Song::create($request->all());
-        return response()->json($dbconnect, 201);
+        $song = Song::create($request->validated());
+        return (new SongResource($song->load('album.artista')))->response()->setStatusCode(201);
     }
 
-    public function destroy($id){
-        $deletar = Song::findOrFail($id)->delete();
-        return response()->json([$deletar], 200);
+    public function destroy(Song $musica){
+        $musica->delete();
+        return response()->json(['message' => 'Música removida']);
     }
 
-    public function update(Request $request, int $id)
-    {
-        $song = Song::findOrFail($id);
-        $song->update($request->validated());
-        return response()->json($song, 200);
+    public function update(SongRequest $request, Song $musica){
+        $musica->update($request->validated());
+        return new SongResource($musica->load('album.artista'));
     }
 }

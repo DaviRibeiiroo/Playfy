@@ -1,42 +1,46 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Http\Requests\AlbunsRequest;
-use Illuminate\Http\Request;
+use App\Http\Resources\AlbumResource;
 use App\Models\Albuns;
-use Exception;
+use Illuminate\Http\Request;
 
 class AlbunsController extends Controller
 {
-    public function store(AlbunsRequest $request)
+    public function index(Request $request)
     {
-        $albun2 = Albuns::create($request->all());
-        return response()->json($albun2, 200);
+        $albuns = Albuns::with('artista')->when($request->search, fn ($q, $s) => $q->where('title', 'like', "%{$s}%"))->paginate(15);
+        return AlbumResource::collection($albuns);
     }
 
-    public function index()
+    public function show(Albuns $album)
     {
-        $albuns = Albuns::with("artista")->paginate(15)->get();
-        return response()->json($albuns, 200);
+        return new AlbumResource($album->load('artista', 'songs'));
     }
 
-    public function show($id)
-    {
-        $album = Albuns::with('songs')->findOrFail($id);
-        return response()->json($album, 200);
+    public function store(AlbunsRequest $request){
+
+        $dados = $request->safe()->except('cover');
+        if ($request->hasFile('cover')) {
+            $dados['cover_image'] = $request->file('cover')->store('capas', 'public');
+            }
+        $album = Albuns::create($dados);
+        return (new AlbumResource($album->load('artista')))->response()->setStatusCode(201);
     }
 
-    public function update(Request $request, $id)
-    {
-        $album = Albuns::findOrFail($id);
-        $album->update($request->all());
-        return response()->json($album, 200);
+    public function update(AlbunsRequest $request, Albuns $album){
+        $dados = $request->safe()->except('cover');
+        if ($request->hasFile('cover')) {
+            $dados['cover_image'] = $request->file('cover')->store('capas', 'public');
+            }
+        $album->update($dados);
+        return new AlbumResource($album->load('artista'));
     }
 
-    public function destroy($id)
-    {
-        $album = Albuns::findOrFail($id);
+    public function destroy(Albuns $album){
         $album->delete();
-        return response()->json(['mensagem' => 'Apagado com sucesso'], 200);
+        return response()->json(['message' => 'Álbum removido']);
     }
 }

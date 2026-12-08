@@ -24,7 +24,7 @@ class SongResource extends JsonResource
             'album' => $this->whenLoaded('album', fn () => [
                 'id' => $this->album->id,
                 'title' => $this->album->title,
-                'cover_image' => $this->album->cover_image,
+                'cover_image' => $this->album->cover_url,
                 'artist' => $this->album->artista->name ?? null,
             ]),
         ];

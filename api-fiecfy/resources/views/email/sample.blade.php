@@ -118,7 +118,7 @@
                                 <tr>
                                     <td align="center" style="padding: 35px 0;">
 
-                                        <a href="{{ config('app.url') }}"
+                                        <a href="{{ rtrim(config('app.frontend_url'), '/') }}/login"
                                             style="display: inline-block; background-color: #1ed760; color: #121212; text-decoration: none; padding: 16px 38px; border-radius: 30px; font-size: 15px; font-weight: bold;">
                                             ACESSAR O PLAYFY
                                         </a>

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PiMusicNotes } from 'react-icons/pi';
 import { RiAddLine, RiDeleteBin6Line, RiHeartFill, RiPlayFill } from 'react-icons/ri';
-import Layout from '../components/Layout.jsx';
 import SongCard from '../components/SongCard.jsx';
 import { usePlayer } from '../context/PlayerContext';
 
@@ -58,7 +57,7 @@ export default function Library() {
   }
 
   return (
-    <Layout>
+    <>
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <h1 className="font-display text-2xl md:text-3xl font-bold">Sua Biblioteca</h1>
 
@@ -311,6 +310,6 @@ export default function Library() {
           )}
         </>
       )}
-    </Layout>
+    </>
   );
 }

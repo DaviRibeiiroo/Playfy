@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import Layout from '../components/Layout.jsx';
 import SongCard from '../components/SongCard.jsx';
 import SkeletonCard from '../components/SkeletonCard.jsx';
 import { getChartTracks, getTracksByGenre } from '../services/deezer';
@@ -45,7 +44,7 @@ function Home() {
   }, [loadSongs, selectedGenre]);
 
   return (
-    <Layout>
+    <>
       {featured && (
         <section className="rounded-2xl bg-hero p-6 md:p-7 mb-6 flex items-center justify-between gap-6">
           <div className="min-w-0 flex flex-col items-start gap-2">
@@ -138,7 +137,7 @@ function Home() {
           ))}
         </div>
       )}
-    </Layout>
+    </>
   );
 }
 

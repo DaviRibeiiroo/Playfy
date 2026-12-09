@@ -7,6 +7,7 @@ import Search from './pages/Search.jsx';
 import Library from './pages/Library.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { PlayerProvider } from './context/PlayerContext.jsx';
+import Layout from './components/Layout.jsx';
 
 export default function App() {
   return (
@@ -18,7 +19,7 @@ export default function App() {
           <Route
             element={
               <ProtectedRoute>
-                <></>
+                <Layout />
               </ProtectedRoute>
             }
           >

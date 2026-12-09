@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { IoIosSearch } from 'react-icons/io';
-import Layout from '../components/Layout.jsx';
 import SongCard from '../components/SongCard.jsx';
 import SkeletonCard from '../components/SkeletonCard.jsx';
 import { generos } from '../mockData';
@@ -68,7 +67,7 @@ export default function Search() {
   }
 
   return (
-    <Layout>
+    <>
       <div className="mb-6 flex items-center justify-between gap-4">
         <h1 className="font-display text-2xl md:text-3xl font-bold">
           {selectedArtist
@@ -169,6 +168,6 @@ export default function Search() {
           </section>
         </div>
       )}
-    </Layout>
+    </>
   );
 }
